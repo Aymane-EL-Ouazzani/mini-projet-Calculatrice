@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+ <style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #000000;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+  }
+
+  .calculator-container {
+    background: #121212;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.1),
+                0 0 0 1px #333;
+    border: 1px solid #333;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  input#screen {
+    width: 100%;
+    height: 60px;
+    font-size: 24px;
+    text-align: right;
+    padding: 0 15px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #000000;
+    color: #ff1493;
+    letter-spacing: 1px;
+    font-weight: 600;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+  }
+
+  .buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    justify-items: center;
+  }
+
+  button {
+    width: 60px;
+    height: 60px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  button[onclick*="num"] {
+    background: #222222;
+    color: #ffffff;
+  }
+
+  button[onclick*="num"]:hover {
+    background: #333333;
+    color: #ff1493;
+  }
+
+  button[onclick*="Op"], 
+  button[onclick*="equal"] {
+    background: #ff1493;
+    color: #000000;
+  }
+
+  button[onclick*="Op"]:hover,
+  button[onclick*="equal"]:hover {
+    background: #ff66b2;
+    color: #000000;
+  }
+
+  button[onclick*="square"],
+  button[onclick*="power"],
+  button[onclick*="pi"] {
+    background: #660033;
+    color: #ff1493;
+  }
+
+  button[onclick*="square"]:hover,
+  button[onclick*="power"]:hover,
+  button[onclick*="pi"]:hover {
+    background: #99004d;
+    color: #ff66b2;
+  }
+  button[onclick*="clear"],
+  button[onclick*="del"] {
+    background: #330000;
+    color: #ff6666;
+  }
+
+  button[onclick*="clear"]:hover,
+  button[onclick*="del"]:hover {
+    background: #660000;
+    color: #ff9999;
+  }
+
+  button[onclick*="History"] {
+    background: #000000;
+    color: #ff1493;
+    border: 2px solid #ff1493;
+    grid-column: span 2;
+    width: calc(100% - 8px);
+  }
+
+  button[onclick*="History"]:hover {
+    background: #ff1493;
+    color: #000000;
+  }
+
+  #history {
+    margin-top: 20px;
+    padding: 15px;
+    background: #000000;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #333;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3b14ff;
+    box-shadow: inset 0 2px 5px rgba(255, 20, 147, 0.1);
+  }
+
+  #history i {
+    color: #666;
+  }
+
+  #history::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #history::-webkit-scrollbar-track {
+    background: #222;
+    border-radius: 4px;
+  }
+
+  #history::-webkit-scrollbar-thumb {
+    background: #0602fc;
+    border-radius: 4px;
+  }
+
+  .calculator-container {
+    position: relative;
+  }
+
+  .calculator-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff1493, #000000, #ff1493);
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0.3;
+    filter: blur(5px);
+  }
+</style>
+  <title>Calculator</title>
+
+<div class="calculator-container">
+  <input id="screen" readonly>
+  
+  <div class="buttons-grid">
+    <button onclick="num(7)">7</button>
+    <button onclick="num(8)">8</button>
+    <button onclick="num(9)">9</button>
+    <button onclick="setOp('/')">÷</button>
+    
+    <button onclick="num(4)">4</button>
+    <button onclick="num(5)">5</button>
+    <button onclick="num(6)">6</button>
+    <button onclick="setOp('*')">×</button>
+    
+    <button onclick="num(1)">1</button>
+    <button onclick="num(2)">2</button>
+    <button onclick="num(3)">3</button>
+    <button onclick="setOp('-')">−</button>
+    
+    <button onclick="num(0)">0</button>
+    <button onclick="dot()">.</button>
+    <button onclick="equal()">=</button>
+    <button onclick="setOp('+')">+</button>
+    
+    <button onclick="square()">x²</button>
+    <button onclick="power()">xʸ</button>
+    <button onclick="pi()">π</button>
+    <button onclick="clearAll()">C</button>
+    
+    <button onclick="del()">⌫</button>
+    <button onclick="showHistory()">History</button>
+  </div>
+  
+  <div id="history"></div>
+</div>
+<script>
+  let screen = document.getElementById("screen");
+  let a = 0, b = 0, op = "", waiting = false;
+  let historyArr = [];
+
+  function num(n) {
+    if (waiting) {
+      screen.value = "";
+      waiting = false;
+    }
+    screen.value += n;
+  }
+
+  function dot() {
+    if (!screen.value.includes(".")) screen.value += ".";
+  }
+
+  function setOp(o) {
+    a = screen.value;
+    op = o;
+    waiting = true;
+  }
+
+  function equal() {
+    b = screen.value;
+    let valA = Number(a);
+    let valB = Number(b);
+    let res;
+
+    if(op === "+") res = valA + valB;
+    else if(op === "-") res = valA - valB;
+    else if(op === "*") res = valA * valB;
+    else if(op === "/") res = valA / valB;
+    else if(op === "^") res = valA ** valB;
+
+    screen.value = res;
+
+    let historyText;
+    if(op === "^") {
+      historyText = a + "^" + b + " = " + res;
+    } else {
+      historyText = a + " " + op + " " + b + " = " + res;
+    }
+    historyArr.push(historyText);
+
+    op = "";
+    waiting = true;
+  }
+
+  function square() {
+    let val = Number(screen.value);
+    let res = val ** 2;
+    screen.value = res;
+
+    historyArr.push(val + "^2 = " + res);
+    waiting = true;
+  }
+
+  function power() {
+    a = screen.value;
+    op = "^";
+    waiting = true;
+  }
+
+  function pi() {
+    screen.value = Math.PI;
+  }
+
+  function clearAll() {
+    screen.value = "";
+    a = b = 0;
+    op = "";
+  }
+
+  function del() {
+    screen.value = screen.value.slice(0, -1);
+  }
+
+  function showHistory() {
+    if(historyArr.length === 0) {
+      document.getElementById("history").innerHTML = "<i>No history yet</i>";
+    } else {
+      document.getElementById("history").innerHTML = historyArr.join("<br>");
+    }
+  }
+</script>
+</body>
+</html>
